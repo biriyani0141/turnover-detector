@@ -111,7 +111,8 @@
     "2026-12-03",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ],
   "phases": [
     {
@@ -361,9 +362,9 @@
     },
     {
       "start": "2026-10-15",
-      "end": "2026-12-10",
-      "end_reason": "(ii)静穏3日AND安値未更新5日",
-      "crash_day_count": 8,
+      "end": "2026-12-11",
+      "end_reason": "データ末尾到達",
+      "crash_day_count": 9,
       "index_max_dd": -0.1568
     }
   ],
@@ -1060,6 +1061,17 @@
       "median_excess": null,
       "large_pick_count": 0,
       "index_daily_change": -0.0054
+    },
+    {
+      "date": "2026-12-11",
+      "phase_start": "2026-10-15",
+      "day_index": 40,
+      "index_dd": -0.1568,
+      "star_count": 0,
+      "universe_count": 0,
+      "median_excess": null,
+      "large_pick_count": 0,
+      "index_daily_change": -0.0322
     }
   ]
 }
