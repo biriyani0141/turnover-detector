@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-15",
-  "generated_at": "2026-12-16T19:59:17.402261+00:00",
-  "status": "ACTIVE",
+  "date": "2026-12-16",
+  "generated_at": "2026-12-17T16:45:33.516677+00:00",
+  "status": "COOLDOWN",
   "phase": {
     "start": "2026-10-15",
-    "end_reason": "データ末尾到達",
+    "end_reason": "(ii)静穏3日AND安値未更新5日",
     "crash_day_count": 9,
     "crash_days": [
       "2026-10-15",
@@ -18,15 +18,9 @@
       "2026-12-11"
     ],
     "index_max_dd": -0.1568,
-    "day_index": 42
+    "day_index": 43
   },
   "stocks": [],
-  "data_date": null,
-  "stocks_stale": true,
-  "population_base_date": "2026-10-14",
-  "population_stats": {
-    "n": 0,
-    "positive_count": 0,
-    "median_cum_excess_return": null
-  }
+  "data_date": "2026-12-16",
+  "stocks_stale": false
 }
