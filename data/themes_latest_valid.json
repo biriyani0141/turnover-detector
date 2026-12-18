@@ -1,385 +1,333 @@
 {
   "themes": [
     {
-      "theme": "アナログ半導体：パワー",
-      "slug": "analog-semi-power",
-      "theme1": "アナログ半導体",
-      "return_1d": 14.5,
-      "return_5d": 25.17,
-      "return_10d": 8.57,
-      "return_1m": 13.1,
-      "return_2m": 11.38,
-      "return_3m": 8.21,
-      "return_6m": -33.34,
-      "return_1y": 73.68,
+      "theme": "ケーブルTV",
+      "slug": "cable-tv",
+      "theme1": "メディア",
+      "return_1d": 18.56,
+      "return_5d": 1.24,
+      "return_10d": 35.12,
+      "return_1m": 37.73,
+      "return_2m": 18.5,
+      "return_3m": -10.02,
+      "return_6m": -22.88,
+      "return_1y": -51.59,
       "top_movers": [
         {
-          "ticker": "WOLF",
-          "pct_1d": 36.55
+          "ticker": "CABO",
+          "pct_1d": 47.41
         },
         {
-          "ticker": "MPWR",
-          "pct_1d": 11.44
+          "ticker": "OPTU",
+          "pct_1d": 16.32
         },
         {
-          "ticker": "ON",
-          "pct_1d": 9.5
+          "ticker": "CHTR",
+          "pct_1d": 6.23
         }
       ],
       "bucket": "継続強"
     },
     {
-      "theme": "ラック内接続 メモリ共有",
-      "slug": "dc-rack-memory",
-      "theme1": "DCラック内接続",
-      "return_1d": 13.29,
-      "return_5d": 21.67,
-      "return_10d": 4.02,
-      "return_1m": 10.18,
-      "return_2m": -20.38,
-      "return_3m": -19.66,
-      "return_6m": -31.53,
-      "return_1y": 122.53,
+      "theme": "宇宙：地球観測",
+      "slug": "earth-observation",
+      "theme1": "宇宙",
+      "return_1d": 15.73,
+      "return_5d": 15.28,
+      "return_10d": 13.86,
+      "return_1m": 0.4,
+      "return_2m": -6.42,
+      "return_3m": -25.83,
+      "return_6m": -48.23,
+      "return_1y": 26.28,
       "top_movers": [
         {
-          "ticker": "ALAB",
-          "pct_1d": 14.74
+          "ticker": "SATL",
+          "pct_1d": 23.7
         },
         {
-          "ticker": "PENG",
-          "pct_1d": 14.07
+          "ticker": "SPIR",
+          "pct_1d": 16.18
         },
         {
-          "ticker": "MRVL",
-          "pct_1d": 11.07
-        }
-      ],
-      "bucket": "継続強"
-    },
-    {
-      "theme": "ラック内接続：機器",
-      "slug": "dc-rack-connect",
-      "theme1": "DCラック内接続",
-      "return_1d": 11.92,
-      "return_5d": 20.31,
-      "return_10d": -0.55,
-      "return_1m": 0.31,
-      "return_2m": -18.65,
-      "return_3m": -18.35,
-      "return_6m": -32.65,
-      "return_1y": 32.21,
-      "top_movers": [
-        {
-          "ticker": "CRDO",
-          "pct_1d": 15.79
-        },
-        {
-          "ticker": "ALAB",
-          "pct_1d": 14.74
-        },
-        {
-          "ticker": "APH",
-          "pct_1d": 5.23
+          "ticker": "BKSY",
+          "pct_1d": 15.38
         }
       ],
       "bucket": "加速中"
     },
     {
-      "theme": "GPU",
-      "slug": "gpu",
-      "theme1": "AIサーバ半導体",
-      "return_1d": 11.77,
-      "return_5d": 17.05,
-      "return_10d": -2.56,
-      "return_1m": -4.51,
-      "return_2m": -19.79,
-      "return_3m": -21.81,
-      "return_6m": -15.45,
-      "return_1y": 52.48,
+      "theme": "耐量子暗号",
+      "slug": "post-quantum-crypto",
+      "theme1": "量子技術",
+      "return_1d": 12.93,
+      "return_5d": 0.66,
+      "return_10d": -18.29,
+      "return_1m": 87.79,
+      "return_2m": 30.74,
+      "return_3m": 1.68,
+      "return_6m": -31.13,
+      "return_1y": -35.63,
       "top_movers": [
         {
-          "ticker": "NVDA",
-          "pct_1d": 11.92
+          "ticker": "ARQQ",
+          "pct_1d": 25.67
         },
         {
-          "ticker": "AMD",
-          "pct_1d": 11.62
-        }
-      ],
-      "bucket": "加速中"
-    },
-    {
-      "theme": "光接続：CPO",
-      "slug": "dc-optical-semi",
-      "theme1": "DC光接続",
-      "return_1d": 11.18,
-      "return_5d": 18.75,
-      "return_10d": 0.1,
-      "return_1m": 6.7,
-      "return_2m": -18.14,
-      "return_3m": -28.68,
-      "return_6m": -44.29,
-      "return_1y": 103.23,
-      "top_movers": [
-        {
-          "ticker": "CRDO",
-          "pct_1d": 15.79
+          "ticker": "LAES",
+          "pct_1d": 12.76
         },
         {
-          "ticker": "AAOI",
-          "pct_1d": 12.03
-        },
-        {
-          "ticker": "MRVL",
-          "pct_1d": 11.07
-        }
-      ],
-      "bucket": "加速中"
-    },
-    {
-      "theme": "光接続：レーザー光源",
-      "slug": "dc-optical-ems",
-      "theme1": "DC光接続",
-      "return_1d": 10.83,
-      "return_5d": 18.16,
-      "return_10d": -0.66,
-      "return_1m": 11.18,
-      "return_2m": -19.92,
-      "return_3m": -34.97,
-      "return_6m": -48.33,
-      "return_1y": 143.86,
-      "top_movers": [
-        {
-          "ticker": "AAOI",
-          "pct_1d": 12.03
-        },
-        {
-          "ticker": "LITE",
-          "pct_1d": 10.98
-        },
-        {
-          "ticker": "COHR",
-          "pct_1d": 10.93
+          "ticker": "BTQ",
+          "pct_1d": 0.36
         }
       ],
       "bucket": "継続強"
     },
     {
-      "theme": "バイオテック：AI創薬",
-      "slug": "ai-pharma",
-      "theme1": "バイオテック",
-      "return_1d": 10.82,
-      "return_5d": 9.88,
-      "return_10d": -0.61,
-      "return_1m": 26.52,
-      "return_2m": 13.47,
-      "return_3m": -0.61,
-      "return_6m": 43.87,
-      "return_1y": 111.76,
+      "theme": "原発機器（次世代）",
+      "slug": "nuclear-nextgen",
+      "theme1": "DC電力",
+      "return_1d": 12.5,
+      "return_5d": 17.56,
+      "return_10d": -0.29,
+      "return_1m": -5.46,
+      "return_2m": -27.95,
+      "return_3m": -46.07,
+      "return_6m": -67.99,
+      "return_1y": -70.12,
       "top_movers": [
         {
-          "ticker": "GENB",
-          "pct_1d": 17.17
+          "ticker": "SMR",
+          "pct_1d": 15.49
         },
         {
-          "ticker": "RXRX",
-          "pct_1d": 12.83
+          "ticker": "NNE",
+          "pct_1d": 14.56
         },
         {
-          "ticker": "ABSI",
-          "pct_1d": 12.64
+          "ticker": "IMSR",
+          "pct_1d": 11.74
+        }
+      ],
+      "bucket": "加速中"
+    },
+    {
+      "theme": "量子コンピュータ",
+      "slug": "quantum-computing",
+      "theme1": "量子技術",
+      "return_1d": 11.8,
+      "return_5d": 28.34,
+      "return_10d": 21.06,
+      "return_1m": 58.31,
+      "return_2m": 19.95,
+      "return_3m": -19.74,
+      "return_6m": -39.6,
+      "return_1y": -30.48,
+      "top_movers": [
+        {
+          "ticker": "RGTI",
+          "pct_1d": 17.6
+        },
+        {
+          "ticker": "QNT",
+          "pct_1d": 15.92
+        },
+        {
+          "ticker": "QBTS",
+          "pct_1d": 11.91
         }
       ],
       "bucket": "継続強"
     },
     {
-      "theme": "防衛：ドローン",
-      "slug": "drones",
-      "theme1": "防衛",
-      "return_1d": 10.79,
-      "return_5d": -1.79,
-      "return_10d": -2.79,
-      "return_1m": 2.96,
-      "return_2m": -27.04,
-      "return_3m": -45.74,
-      "return_6m": -53.01,
-      "return_1y": -47.9,
+      "theme": "宇宙：インフラ",
+      "slug": "space-infrastructure",
+      "theme1": "宇宙",
+      "return_1d": 10.42,
+      "return_5d": 7.42,
+      "return_10d": 5.31,
+      "return_1m": 4.9,
+      "return_2m": 3.99,
+      "return_3m": -16.5,
+      "return_6m": -38.08,
+      "return_1y": 33.2,
       "top_movers": [
         {
-          "ticker": "RCAT",
-          "pct_1d": 24.38
+          "ticker": "VOYG",
+          "pct_1d": 19.1
         },
         {
-          "ticker": "ONDS",
-          "pct_1d": 12.87
+          "ticker": "LUNR",
+          "pct_1d": 15.74
         },
         {
-          "ticker": "AVAV",
-          "pct_1d": 8.5
+          "ticker": "FLY",
+          "pct_1d": 12.35
+        }
+      ],
+      "bucket": "加速中"
+    },
+    {
+      "theme": "住宅仲介・売買テック",
+      "slug": "re-tech",
+      "theme1": "不動産の取引・サービス",
+      "return_1d": 8.55,
+      "return_5d": 5.47,
+      "return_10d": -0.44,
+      "return_1m": -2.21,
+      "return_2m": -18.55,
+      "return_3m": -29.34,
+      "return_6m": -45.72,
+      "return_1y": -53.97,
+      "top_movers": [
+        {
+          "ticker": "OPEN",
+          "pct_1d": 17.0
+        },
+        {
+          "ticker": "COMP",
+          "pct_1d": 0.1
+        }
+      ],
+      "bucket": "加速中"
+    },
+    {
+      "theme": "eVTOL",
+      "slug": "evtol",
+      "theme1": "モビリティ",
+      "return_1d": 8.26,
+      "return_5d": -2.48,
+      "return_10d": -7.26,
+      "return_1m": -5.54,
+      "return_2m": -18.46,
+      "return_3m": -36.4,
+      "return_6m": -56.8,
+      "return_1y": -69.18,
+      "top_movers": [
+        {
+          "ticker": "JOBY",
+          "pct_1d": 12.5
+        },
+        {
+          "ticker": "EVEX",
+          "pct_1d": 9.73
+        },
+        {
+          "ticker": "ACHR",
+          "pct_1d": 9.56
         }
       ],
       "bucket": "新規点火"
     },
     {
-      "theme": "ラック内接続 オｰプン規格",
-      "slug": "dc-rack-ethernet",
-      "theme1": "DCラック内接続",
-      "return_1d": 10.59,
-      "return_5d": 23.25,
-      "return_10d": 9.13,
-      "return_1m": 13.41,
-      "return_2m": -0.38,
-      "return_3m": -5.61,
-      "return_6m": -8.97,
-      "return_1y": 102.25,
+      "theme": "防衛：ドローン",
+      "slug": "drones",
+      "theme1": "防衛",
+      "return_1d": 7.62,
+      "return_5d": 9.02,
+      "return_10d": 7.89,
+      "return_1m": 14.15,
+      "return_2m": -21.66,
+      "return_3m": -40.59,
+      "return_6m": -49.79,
+      "return_1y": -45.67,
       "top_movers": [
         {
-          "ticker": "ALAB",
-          "pct_1d": 14.74
+          "ticker": "ONDS",
+          "pct_1d": 11.14
         },
         {
-          "ticker": "AMD",
-          "pct_1d": 11.62
+          "ticker": "DPRO",
+          "pct_1d": 11.11
         },
         {
-          "ticker": "MRVL",
-          "pct_1d": 11.07
+          "ticker": "RCAT",
+          "pct_1d": 10.62
         }
       ],
       "bucket": "継続強"
     },
     {
-      "theme": "CPU",
-      "slug": "cpu",
-      "theme1": "AIサーバ半導体",
-      "return_1d": 10.5,
-      "return_5d": 16.17,
-      "return_10d": -1.13,
-      "return_1m": 1.02,
-      "return_2m": -18.05,
-      "return_3m": -25.28,
-      "return_6m": -31.84,
-      "return_1y": 55.97,
+      "theme": "ネオクラウド：リース",
+      "slug": "neo-cloud-lease",
+      "theme1": "DC投資主体",
+      "return_1d": 7.11,
+      "return_5d": 17.49,
+      "return_10d": 2.41,
+      "return_1m": -0.12,
+      "return_2m": -12.31,
+      "return_3m": -46.77,
+      "return_6m": -61.41,
+      "return_1y": -8.87,
       "top_movers": [
         {
-          "ticker": "ARM",
-          "pct_1d": 12.79
+          "ticker": "BTDR",
+          "pct_1d": 11.76
         },
         {
-          "ticker": "NVDA",
-          "pct_1d": 11.92
+          "ticker": "WULF",
+          "pct_1d": 8.92
         },
         {
-          "ticker": "AMD",
-          "pct_1d": 11.62
+          "ticker": "NUAI",
+          "pct_1d": 8.88
         }
       ],
       "bucket": "加速中"
     },
     {
-      "theme": "日用品",
-      "slug": "consumer-staples",
-      "theme1": "日用品",
-      "return_1d": -0.42,
-      "return_5d": -2.49,
-      "return_10d": -4.26,
-      "return_1m": -2.14,
-      "return_2m": 3.68,
-      "return_3m": 10.25,
-      "return_6m": 9.66,
-      "return_1y": 11.04,
+      "theme": "バイオテック：代謝",
+      "slug": "biotech-specialized",
+      "theme1": "バイオテック",
+      "return_1d": -1.43,
+      "return_5d": 2.03,
+      "return_10d": 0.2,
+      "return_1m": 10.72,
+      "return_2m": 24.16,
+      "return_3m": 11.63,
+      "return_6m": 12.17,
+      "return_1y": 6.2,
       "top_movers": [
         {
-          "ticker": "CL",
-          "pct_1d": 0.01
+          "ticker": "RYTM",
+          "pct_1d": -0.2
         },
         {
-          "ticker": "KMB",
-          "pct_1d": -0.05
+          "ticker": "VRTX",
+          "pct_1d": -0.71
         },
         {
-          "ticker": "CHD",
-          "pct_1d": -0.31
+          "ticker": "NAMS",
+          "pct_1d": -1.45
         }
       ],
       "bucket": null
     },
     {
-      "theme": "ラグジュアリー",
-      "slug": "luxury",
-      "theme1": "アパレル",
-      "return_1d": -0.61,
-      "return_5d": -1.78,
-      "return_10d": -6.53,
-      "return_1m": -3.03,
-      "return_2m": -1.44,
-      "return_3m": 3.52,
-      "return_6m": -4.44,
-      "return_1y": 5.52,
+      "theme": "AI半導体：コア銘柄",
+      "slug": "ai-semiconductor-core",
+      "theme1": "AIサーバ半導体",
+      "return_1d": -1.54,
+      "return_5d": 14.66,
+      "return_10d": 10.51,
+      "return_1m": 12.25,
+      "return_2m": -8.32,
+      "return_3m": -23.84,
+      "return_6m": -31.18,
+      "return_1y": 106.62,
       "top_movers": [
         {
-          "ticker": "RACE",
-          "pct_1d": 0.27
+          "ticker": "NVDA",
+          "pct_1d": 2.51
         },
         {
-          "ticker": "TPR",
-          "pct_1d": -0.17
+          "ticker": "AMD",
+          "pct_1d": 1.15
         },
         {
-          "ticker": "RL",
-          "pct_1d": -1.92
-        }
-      ],
-      "bucket": null
-    },
-    {
-      "theme": "生命科学：バイオ消耗品",
-      "slug": "lifescience-consumables",
-      "theme1": "生命科学ツール",
-      "return_1d": -0.86,
-      "return_5d": 2.55,
-      "return_10d": 2.23,
-      "return_1m": -0.48,
-      "return_2m": -0.47,
-      "return_3m": 1.32,
-      "return_6m": 25.42,
-      "return_1y": 28.93,
-      "top_movers": [
-        {
-          "ticker": "RGEN",
-          "pct_1d": -0.04
-        },
-        {
-          "ticker": "WST",
-          "pct_1d": -1.69
-        }
-      ],
-      "bucket": null
-    },
-    {
-      "theme": "金属・機能性パッケージ",
-      "slug": "metal-specialty-packaging",
-      "theme1": "包装・容器",
-      "return_1d": -0.87,
-      "return_5d": -3.82,
-      "return_10d": -6.45,
-      "return_1m": -5.03,
-      "return_2m": -0.81,
-      "return_3m": 1.4,
-      "return_6m": 6.54,
-      "return_1y": 10.06,
-      "top_movers": [
-        {
-          "ticker": "AVY",
-          "pct_1d": 0.64
-        },
-        {
-          "ticker": "CCK",
-          "pct_1d": -0.77
-        },
-        {
-          "ticker": "SON",
-          "pct_1d": -0.98
+          "ticker": "CBRS",
+          "pct_1d": 0.62
         }
       ],
       "bucket": null
@@ -388,164 +336,224 @@
       "theme": "おもちゃ",
       "slug": "toys",
       "theme1": "レジャー製品",
-      "return_1d": -1.07,
-      "return_5d": -1.55,
-      "return_10d": 3.0,
-      "return_1m": -2.99,
-      "return_2m": -1.42,
-      "return_3m": 18.59,
-      "return_6m": 21.43,
-      "return_1y": 3.59,
+      "return_1d": -1.6,
+      "return_5d": -4.51,
+      "return_10d": 0.91,
+      "return_1m": -4.72,
+      "return_2m": -3.06,
+      "return_3m": 17.63,
+      "return_6m": 16.94,
+      "return_1y": 1.15,
       "top_movers": [
         {
           "ticker": "MAT",
-          "pct_1d": 0.14
+          "pct_1d": -0.78
         },
         {
           "ticker": "HAS",
-          "pct_1d": -2.27
+          "pct_1d": -2.41
         }
       ],
       "bucket": null
     },
     {
-      "theme": "眼科",
-      "slug": "ophthalmology",
-      "theme1": "医薬品",
-      "return_1d": -1.07,
-      "return_5d": 0.09,
-      "return_10d": -3.5,
-      "return_1m": -3.72,
-      "return_2m": 14.95,
-      "return_3m": 14.97,
-      "return_6m": 23.4,
-      "return_1y": 4.71,
+      "theme": "ホームビルダー",
+      "slug": "homebuilders",
+      "theme1": "住宅",
+      "return_1d": -1.6,
+      "return_5d": -8.57,
+      "return_10d": -11.78,
+      "return_1m": -9.69,
+      "return_2m": -1.82,
+      "return_3m": -4.85,
+      "return_6m": -14.5,
+      "return_1y": -15.59,
       "top_movers": [
         {
-          "ticker": "ALC",
-          "pct_1d": 1.62
+          "ticker": "CVCO",
+          "pct_1d": 0.14
         },
         {
-          "ticker": "BLCO",
-          "pct_1d": -3.75
+          "ticker": "TOL",
+          "pct_1d": -0.05
+        },
+        {
+          "ticker": "SKY",
+          "pct_1d": -0.18
         }
       ],
       "bucket": null
     },
     {
-      "theme": "音楽・音声配信",
-      "slug": "music-audio-streaming",
-      "theme1": "エンタメ",
-      "return_1d": -1.26,
-      "return_5d": -3.76,
-      "return_10d": -2.83,
-      "return_1m": 1.53,
-      "return_2m": 16.01,
-      "return_3m": 19.37,
-      "return_6m": 21.52,
-      "return_1y": 0.47,
+      "theme": "AI創薬：治療モニタ",
+      "slug": "ai-pharma-monitor",
+      "theme1": "AI創薬",
+      "return_1d": -1.69,
+      "return_5d": 7.38,
+      "return_10d": 2.08,
+      "return_1m": 0.85,
+      "return_2m": -15.33,
+      "return_3m": -20.01,
+      "return_6m": 24.14,
+      "return_1y": 30.6,
       "top_movers": [
         {
-          "ticker": "SIRI",
-          "pct_1d": 1.07
+          "ticker": "CAI",
+          "pct_1d": -1.03
         },
         {
-          "ticker": "TME",
-          "pct_1d": 0.1
+          "ticker": "GH",
+          "pct_1d": -1.15
         },
         {
-          "ticker": "SPOT",
-          "pct_1d": -4.96
+          "ticker": "SOPH",
+          "pct_1d": -1.15
         }
       ],
       "bucket": null
     },
     {
-      "theme": "廃棄物・リサイクル",
-      "slug": "environmental-waste",
-      "theme1": "産業サービス",
-      "return_1d": -1.34,
-      "return_5d": -3.43,
-      "return_10d": -3.17,
-      "return_1m": -3.02,
-      "return_2m": -5.41,
-      "return_3m": -10.28,
-      "return_6m": -9.58,
-      "return_1y": -9.15,
+      "theme": "半導体受託製造：特殊",
+      "slug": "foundry-specialty",
+      "theme1": "半導体製造",
+      "return_1d": -1.72,
+      "return_5d": 8.17,
+      "return_10d": 3.66,
+      "return_1m": 2.6,
+      "return_2m": -23.56,
+      "return_3m": -32.05,
+      "return_6m": -46.83,
+      "return_1y": 44.43,
       "top_movers": [
         {
-          "ticker": "WM",
-          "pct_1d": 0.38
+          "ticker": "GFS",
+          "pct_1d": -0.55
         },
         {
-          "ticker": "RSG",
-          "pct_1d": -0.26
+          "ticker": "UMC",
+          "pct_1d": -2.16
         },
         {
-          "ticker": "CLH",
-          "pct_1d": -0.74
+          "ticker": "TSEM",
+          "pct_1d": -2.47
         }
       ],
       "bucket": null
     },
     {
-      "theme": "ライブエンタメ",
-      "slug": "live-entertainment",
-      "theme1": "エンタメ",
-      "return_1d": -3.1,
-      "return_5d": -1.8,
-      "return_10d": 1.32,
-      "return_1m": 8.67,
-      "return_2m": 21.71,
-      "return_3m": 9.61,
-      "return_6m": 9.25,
-      "return_1y": 31.21,
+      "theme": "バイオテック：がん",
+      "slug": "biotech-oncology",
+      "theme1": "バイオテック",
+      "return_1d": -1.92,
+      "return_5d": 1.03,
+      "return_10d": -11.48,
+      "return_1m": 12.12,
+      "return_2m": 4.79,
+      "return_3m": -7.48,
+      "return_6m": 2.5,
+      "return_1y": 13.84,
       "top_movers": [
         {
-          "ticker": "FWONK",
-          "pct_1d": -0.4
+          "ticker": "INCY",
+          "pct_1d": -0.9
         },
         {
-          "ticker": "LYV",
-          "pct_1d": -2.28
+          "ticker": "NUVB",
+          "pct_1d": -1.38
         },
         {
-          "ticker": "TKO",
-          "pct_1d": -4.84
+          "ticker": "COGT",
+          "pct_1d": -2.04
+        }
+      ],
+      "bucket": null
+    },
+    {
+      "theme": "光接続：LPO",
+      "slug": "dc-optical-lpo",
+      "theme1": "DC光接続",
+      "return_1d": -2.04,
+      "return_5d": 12.06,
+      "return_10d": 9.36,
+      "return_1m": 9.58,
+      "return_2m": -18.61,
+      "return_3m": -29.53,
+      "return_6m": -51.03,
+      "return_1y": 39.22,
+      "top_movers": [
+        {
+          "ticker": "MTSI",
+          "pct_1d": 0.26
+        },
+        {
+          "ticker": "FN",
+          "pct_1d": -1.43
+        },
+        {
+          "ticker": "AAOI",
+          "pct_1d": -4.94
+        }
+      ],
+      "bucket": null
+    },
+    {
+      "theme": "バイオテック：ゲノム",
+      "slug": "biotech-genomics",
+      "theme1": "バイオテック",
+      "return_1d": -3.25,
+      "return_5d": -1.21,
+      "return_10d": -7.73,
+      "return_1m": 10.77,
+      "return_2m": -11.29,
+      "return_3m": -15.98,
+      "return_6m": -14.22,
+      "return_1y": -9.98,
+      "top_movers": [
+        {
+          "ticker": "ALNY",
+          "pct_1d": 0.46
+        },
+        {
+          "ticker": "MRNA",
+          "pct_1d": -0.53
+        },
+        {
+          "ticker": "IONS",
+          "pct_1d": -1.4
         }
       ],
       "bucket": "失速"
     },
     {
-      "theme": "食肉",
-      "slug": "meat-products",
-      "theme1": "食品",
-      "return_1d": -3.88,
-      "return_5d": 0.04,
-      "return_10d": -0.74,
-      "return_1m": 1.84,
-      "return_2m": 3.47,
-      "return_3m": 7.93,
-      "return_6m": 7.22,
-      "return_1y": -8.44,
+      "theme": "メモリ・ストレージ",
+      "slug": "data-storage",
+      "theme1": "AIサーバ半導体",
+      "return_1d": -4.09,
+      "return_5d": 11.43,
+      "return_10d": 5.72,
+      "return_1m": 12.72,
+      "return_2m": -10.92,
+      "return_3m": -31.93,
+      "return_6m": -44.1,
+      "return_1y": 200.47,
       "top_movers": [
         {
-          "ticker": "TSN",
-          "pct_1d": -1.56
+          "ticker": "STX",
+          "pct_1d": -2.71
         },
         {
-          "ticker": "JBS",
-          "pct_1d": -4.95
+          "ticker": "SKHY",
+          "pct_1d": -3.33
         },
         {
-          "ticker": "PPC",
-          "pct_1d": -5.13
+          "ticker": "WDC",
+          "pct_1d": -3.84
         }
       ],
       "bucket": null
     }
   ],
-  "stock_date": "2026-12-17",
-  "updated_at": "2026-12-17 22:16:32",
-  "saved_at": "2026-12-17T23:58:53.926877"
+  "stock_date": "2026-12-18",
+  "updated_at": "2026-12-18 22:31:36",
+  "saved_at": "2026-12-18T23:48:22.410063"
 }
