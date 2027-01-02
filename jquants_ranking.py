@@ -1294,7 +1294,7 @@ def build_ranking_cards(split_events: dict[str, list[tuple[str, float]]]) -> Non
                     limitup_closed_map[code].append(day_date)  # 終値=高値=ストップ引け
                 else:
                     limitup_touch_map[code].append(day_date)   # ザラ場タッチのみ
-            o, h, l, c, vo = rec.get("O"), rec.get("H"), rec.get("L"), rec.get("C"), rec.get("Vo")
+            o, h, l, c, vo = rec.get("AdjO"), rec.get("AdjH"), rec.get("AdjL"), rec.get("AdjC"), rec.get("AdjVo")
             if any(v is None or v == "" for v in [o, h, l, c, vo]):
                 continue
             try:
@@ -1470,7 +1470,7 @@ def build_stophigh_cards(split_events: dict[str, list[tuple[str, float]]]) -> No
                     limitup_closed_map[code].append(day_date)  # 終値=高値=ストップ引け
                 else:
                     limitup_touch_map[code].append(day_date)   # ザラ場タッチのみ
-            o, h, l, c, vo = rec.get("O"), rec.get("H"), rec.get("L"), rec.get("C"), rec.get("Vo")
+            o, h, l, c, vo = rec.get("AdjO"), rec.get("AdjH"), rec.get("AdjL"), rec.get("AdjC"), rec.get("AdjVo")
             if any(v is None or v == "" for v in [o, h, l, c, vo]):
                 continue
             try:
@@ -1753,7 +1753,7 @@ def build_popular_cards(split_events: dict[str, list[tuple[str, float]]]) -> Non
                     limitup_closed_map[code].append(day_date)
                 else:
                     limitup_touch_map[code].append(day_date)
-            o, h, l, c, vo = rec.get("O"), rec.get("H"), rec.get("L"), rec.get("C"), rec.get("Vo")
+            o, h, l, c, vo = rec.get("AdjO"), rec.get("AdjH"), rec.get("AdjL"), rec.get("AdjC"), rec.get("AdjVo")
             if any(v is None or v == "" for v in [o, h, l, c, vo]):
                 continue
             try:

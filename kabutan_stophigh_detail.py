@@ -24,7 +24,7 @@ S高カード・出来高率カード共通のポップアップ詳細データ�
 4ページから取得:
   A: s.kabutan.jp/stocks/{code}/ → 会社名/コード/市場/業種/時価総額/発行済株式数/
      概要(基本情報テーブルの「概要」行)/関連テーマ(themeContainer内のli a)
-  B: s.kabutan.jp/stocks/{code}/historical_prices/margin/ → 週次信用買い残・売り残
+  B: s.kabutan.jp/stocks/{code}/historical_margins/weekly/ → 週次信用買い残・売り残
      (直近16週) + 同テーブルの週次終値(株価ライン重ね描画用)。
      発行済株式数から買い残/発行済株式数の比率(%)を算出
   C: s.kabutan.jp/stocks/{code}/stockholders/ → data-value="0"パネル(最新期)の全株主
@@ -181,7 +181,7 @@ def fetch_overview(session: requests.Session, raw_code: str) -> dict:
 
 
 def fetch_margin_weekly(session: requests.Session, raw_code: str, shares_outstanding: int) -> list[dict]:
-    url = f"https://s.kabutan.jp/stocks/{raw_code}/historical_prices/margin/"
+    url = f"https://s.kabutan.jp/stocks/{raw_code}/historical_margins/weekly/"
     r = session.get(url, headers=HEADERS, timeout=10)
     r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
@@ -193,17 +193,29 @@ def fetch_margin_weekly(session: requests.Session, raw_code: str, shares_outstan
     if table is None:
         raise ScrapeError(f"{url}: 週次信用残テーブルが見つからない")
 
+    # 列位置はヘッダー名から特定する(ページ改修で列がずれても誤読しないため)
+    head = table.select("thead tr")
+    labels: list[str] = []
+    for th in head[-1].find_all(["th", "td"]) if head else []:
+        labels += [th.get_text(strip=True)] * int(th.get("colspan", 1))
+    try:
+        i_close = next(i for i, x in enumerate(labels) if x.startswith("終値"))
+        i_sell = next(i for i, x in enumerate(labels) if x.startswith("売り残"))
+        i_buy = next(i for i, x in enumerate(labels) if x.startswith("買い残"))
+    except StopIteration:
+        raise ScrapeError(f"{url}: テーブルの列名が想定と異なる: {labels}")
+
     rows = []
     for tr in table.select("tbody tr")[:MARGIN_WEEKS]:
         cells = tr.find_all(["th", "td"])
-        if len(cells) < 8:
+        if len(cells) != len(labels):
             continue
         date_label = cells[0].get_text(strip=True)
-        close_price_text = cells[1].get_text(strip=True)
+        close_price_text = cells[i_close].get_text(strip=True)
         close_price = float(re.sub(r"[^\d.]", "", close_price_text) or 0) or None
-        sell_balance_text = cells[5].get_text(strip=True)
+        sell_balance_text = cells[i_sell].get_text(strip=True)
         sell_balance = int(re.sub(r"[^\d]", "", sell_balance_text) or 0)
-        buy_balance_text = cells[6].get_text(strip=True)
+        buy_balance_text = cells[i_buy].get_text(strip=True)
         buy_balance = int(re.sub(r"[^\d]", "", buy_balance_text) or 0)
         pct_of_shares = (
             round(buy_balance / shares_outstanding * 100, 2) if shares_outstanding else None
@@ -298,7 +310,11 @@ def fetch_news(session: requests.Session, raw_code: str) -> list[dict]:
 def build_detail_for_code(session: requests.Session, local_code: str) -> dict:
     raw_code = local_code[:-1]
     overview = fetch_overview(session, raw_code)
-    margin_weekly = fetch_margin_weekly(session, raw_code, overview["shares_outstanding"])
+    try:
+        margin_weekly = fetch_margin_weekly(session, raw_code, overview["shares_outstanding"])
+    except (ScrapeError, requests.RequestException) as e:
+        print(f"警告: {raw_code} {overview['name']} の信用残取得に失敗、信用残なしとして続行: {e}")
+        margin_weekly = []
     try:
         stockholders = fetch_stockholders(session, raw_code)
     except ScrapeError as e:

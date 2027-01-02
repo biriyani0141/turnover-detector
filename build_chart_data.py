@@ -59,12 +59,12 @@ def build_chart_data(code: str) -> dict:
 
     closes_raw: list[float | None] = []
     for _, rec in daily_records:
-        c = rec.get("C")
+        c = rec.get("AdjC")
         closes_raw.append(float(c) if c not in (None, "") else None)
 
     rows: list[dict] = []
     for i, (date_str, rec) in enumerate(daily_records):
-        o, h, l, c, vo = rec.get("O"), rec.get("H"), rec.get("L"), rec.get("C"), rec.get("Vo")
+        o, h, l, c, vo = rec.get("AdjO"), rec.get("AdjH"), rec.get("AdjL"), rec.get("AdjC"), rec.get("AdjVo")
         if any(v is None or v == "" for v in [o, h, l, c, vo]):
             continue
 
@@ -100,7 +100,7 @@ def build_chart_data(code: str) -> dict:
         shares_day = get_adjusted_shares(code, date_str, stock, split_events)
         if va not in (None, "") and shares_day:
             try:
-                mktcap_day = float(c) * shares_day
+                mktcap_day = float(rec["C"]) * shares_day
                 if mktcap_day:
                     turnover_day = float(va) / mktcap_day * 100
                     if turnover_day >= 5:
@@ -330,12 +330,12 @@ def build_all_chart_data() -> None:
 
         closes_raw: list[float | None] = []
         for _, rec in daily_records:
-            c = rec.get("C")
+            c = rec.get("AdjC")
             closes_raw.append(float(c) if c not in (None, "") else None)
 
         rows: list[dict] = []
         for i, (d, rec) in enumerate(daily_records):
-            o, h, l, c, vo = rec.get("O"), rec.get("H"), rec.get("L"), rec.get("C"), rec.get("Vo")
+            o, h, l, c, vo = rec.get("AdjO"), rec.get("AdjH"), rec.get("AdjL"), rec.get("AdjC"), rec.get("AdjVo")
             if any(v is None or v == "" for v in [o, h, l, c, vo]):
                 continue
 
@@ -368,7 +368,7 @@ def build_all_chart_data() -> None:
             shares_day = get_adjusted_shares(code, d, stock, split_events)
             if va_rec not in (None, "") and shares_day:
                 try:
-                    mktcap_day = float(c) * shares_day
+                    mktcap_day = float(rec["C"]) * shares_day
                     if mktcap_day and float(va_rec) / mktcap_day * 100 >= 5:
                         marks.append("turn5")
                 except (TypeError, ValueError):

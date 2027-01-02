@@ -23,22 +23,28 @@ jobs:
           python-version: "3.12"
       - name: Install deps
         run: pip install -r requirements.txt
-      - name: Cache daily quotes
-        uses: actions/cache@v4
+      - name: Restore daily quotes
+        uses: actions/cache/restore@v4
         with:
           path: data/jquants/daily
-          key: jquants-daily-${{ github.run_id }}
+          key: jquants-daily-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             jquants-daily-
       - name: Fetch daily quotes
         env:
           JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
         run: python jquants_backbone.py full_fetch
-      - name: Cache meta shares
-        uses: actions/cache@v4
+      - name: Save daily quotes
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/jquants/daily
+          key: jquants-daily-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Restore meta shares
+        uses: actions/cache/restore@v4
         with:
           path: data/jquants/meta.json
-          key: jquants-meta-${{ github.run_id }}
+          key: jquants-meta-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             jquants-meta-
       - name: Update meta shares
@@ -51,6 +57,12 @@ jobs:
             python jquants_meta.py step1
             python jquants_meta.py full
           fi
+      - name: Save meta shares
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/jquants/meta.json
+          key: jquants-meta-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Build appearance
         env:
           JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}

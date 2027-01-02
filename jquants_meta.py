@@ -97,6 +97,7 @@ def build_meta_step1() -> None:
     meta = {
         "_updated": datetime.date.today().isoformat(),
         "_shares_field": SHARES_FIELD,
+        "_full_pending": True,  # full走査の完了で削除
         "stocks": stocks,
     }
     META_FILE.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -184,6 +185,8 @@ def _apply_records(stocks: dict, records: list[dict]) -> tuple[int, int, set]:
 
         entry = {"date": cur_per_en, "value": int(shout)}
         shares = stocks[code]["shares"]
+        # kabutan代替値は、公式値より前の日付のものだけ残す(後の日付だと公式値を上書きしてしまう)
+        shares[:] = [s for s in shares if s.get("source") != "kabutan" or s["date"] < cur_per_en]
 
         for j, s in enumerate(shares):
             if s["date"] == cur_per_en:
@@ -203,6 +206,72 @@ def _load_meta() -> dict:
         print("エラー: meta.json が存在しません。先に STEP1 を実行してください。")
         raise SystemExit(1)
     return json.loads(META_FILE.read_text(encoding="utf-8"))
+
+
+def _merge_master(stocks: dict, master: list[dict]) -> int:
+    """masterを反映する。新規銘柄を追加し、既存は属性のみ更新(sharesは保持)。追加件数を返す。"""
+    added = 0
+    for item in master:
+        code = item.get("Code", "")
+        if not code or len(code) != 5:
+            continue
+        if code not in stocks:
+            stocks[code] = {"shares": []}
+            added += 1
+        stocks[code].update({
+            "name": item.get("CoName", ""),
+            "sector17": item.get("S17Nm", ""),
+            "sector33": item.get("S33Nm", ""),
+            "market": item.get("MktNm", ""),
+            "scale": item.get("ScaleCat", ""),
+            "prodcat": item.get("ProdCat", "unknown"),
+        })
+    return added
+
+
+def _fill_shares_from_kabutan(stocks: dict) -> None:
+    """shares空の内国株(直近IPO等)を kabutan の発行済株式数で補完する。失敗は警告して継続。
+
+    kabutanの値は現在(分割反映後)の株数なので、上場後の分割分を戻した値を
+    初出日付で保存する(get_adjusted_shares が分割補正を再適用する)。
+    """
+    from jquants_ranking import build_split_events
+    from kabutan_stophigh_detail import fetch_overview
+
+    files = sorted(DAILY_DIR.glob("*.json"))
+    if not files:
+        return
+    latest = json.loads(files[-1].read_text(encoding="utf-8"))
+    targets = {
+        code for code, s in stocks.items()
+        if s.get("prodcat") == "011" and not s.get("shares") and code in latest and code.endswith("0")
+    }
+    if not targets:
+        return
+
+    first_seen: dict[str, str] = {}
+    for f in files:
+        for code in targets & json.loads(f.read_text(encoding="utf-8")).keys():
+            first_seen.setdefault(code, f.stem)
+    split_events = build_split_events(files)
+
+    session = requests.Session()
+    filled = 0
+    for code in sorted(targets):
+        try:
+            current = fetch_overview(session, code[:-1])["shares_outstanding"]
+            factor = 1.0
+            for date, adjf in split_events.get(code, []):
+                if date > first_seen[code]:
+                    factor *= adjf
+            value = round(current * factor)
+            if value > 0:
+                stocks[code]["shares"] = [{"date": first_seen[code], "value": value, "source": "kabutan"}]
+                filled += 1
+        except Exception as e:
+            print(f"警告: {code} の発行済株式数をkabutanから取得できない: {e}")
+        time.sleep(1.0)
+    print(f"kabutanで株数補完: {filled}/{len(targets)}件")
 
 
 def build_meta_full() -> None:
@@ -251,6 +320,11 @@ def build_meta_full() -> None:
         if (i + 1) % 50 == 0:
             print(f"  進捗: {i+1}/{len(dates)} 日付処理済  充填銘柄数={len(all_filled)}")
 
+    meta.pop("_full_pending", None)
+    _save_meta(meta)
+    _fill_shares_from_kabutan(stocks)
+    _save_meta(meta)
+
     print(f"\n=== フル走査 完了 ===")
     print(f"処理日付数: {len(dates)}  総コール数: {total_calls}")
     print(f"shares が1件以上入った銘柄数: {len(all_filled)}")
@@ -279,6 +353,10 @@ def build_meta_update() -> None:
     """差分更新: 最新1営業日の fins/summary だけ取得して shares に反映する。"""
     api_key = _api_key()
     meta = _load_meta()
+    if meta.get("_full_pending"):
+        print("前回のフル走査が未完了のため、フル走査を実行")
+        build_meta_full()
+        return
     stocks = meta["stocks"]
 
     if not DAILY_DIR.exists():
@@ -290,21 +368,34 @@ def build_meta_update() -> None:
         print("エラー: 蓄積済み日付が見つかりません。")
         raise SystemExit(1)
 
-    target_date = all_dates[0]
-    print(f"=== 差分更新: 対象日付={target_date} ===")
+    print(f"master反映: 新規 {_merge_master(stocks, fetch_listed_info(api_key))}件")
 
-    try:
-        records = _fetch_summary_all(api_key, target_date)
-    except Exception as e:
-        print(f"[{target_date}] 取得エラー — 全文: {e}")
-        raise
+    # 停止期間の取りこぼしを防ぐため、前回更新の3日前以降を全て走査する
+    since = (datetime.date.fromisoformat(meta["_updated"]) - datetime.timedelta(days=3)).isoformat()
+    targets = sorted(d for d in all_dates if d >= since) or [all_dates[0]]
+    # 新規追加銘柄など、shares空の銘柄があっても過去分はここでは再走査しない(kabutanで補完)
+    print(f"=== 差分更新: {targets[0]} 〜 {targets[-1]} ({len(targets)}日) ===")
 
-    skip_shout, skip_code, filled = _apply_records(stocks, records)
+    filled: set[str] = set()
+    skip_shout = skip_code = 0
+    for date in targets:
+        try:
+            records = _fetch_summary_all(api_key, date)
+        except Exception as e:
+            print(f"[{date}] 取得エラー — 全文: {e}")
+            raise
+        s1, s2, f = _apply_records(stocks, records)
+        skip_shout += s1
+        skip_code += s2
+        filled |= f
+        time.sleep(1.0)
+
+    _fill_shares_from_kabutan(stocks)
 
     meta["_updated"] = datetime.date.today().isoformat()
     _save_meta(meta)
 
-    print(f"コール数: 1  反映件数: {len(filled)}")
+    print(f"反映銘柄数: {len(filled)}")
     print(f"skip（ShOutFY欠損）: {skip_shout}件")
     print(f"skip（未登録Code）: {skip_code}件")
     print(f"_updated: {meta['_updated']}")

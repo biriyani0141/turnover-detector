@@ -67,14 +67,25 @@ def get_daily_quotes(
     code は 4桁・5桁どちらでも可。
     date_from / date_to は 'YYYY-MM-DD' 形式。
     """
-    r = requests.get(
-        f"{BASE_URL}/equities/bars/daily",
-        headers=_headers(api_key),
-        params={"code": _to5(code), "from": date_from, "to": date_to},
-        timeout=30,
-    )
-    r.raise_for_status()
-    return r.json().get("data", [])
+    params = {"code": _to5(code), "from": date_from, "to": date_to}
+    results: list[dict] = []
+    while True:
+        for attempt in range(4):
+            r = requests.get(
+                f"{BASE_URL}/equities/bars/daily",
+                headers=_headers(api_key),
+                params=params,
+                timeout=30,
+            )
+            if r.status_code != 429 or attempt == 3:
+                break
+            time.sleep(15 * (attempt + 1))
+        r.raise_for_status()
+        body = r.json()
+        results.extend(body.get("data", []))
+        if not body.get("pagination_key"):
+            return results
+        params = {**params, "pagination_key": body["pagination_key"]}
 
 
 # ── 3b. 全銘柄一括取得（code省略、ページネーション対応） ─────────────────────────
@@ -317,6 +328,53 @@ def main_verify_bulk() -> None:
         print(f"  保存エラー: {e}")
 
 
+# ── 5b. 分割/併合後の調整値の再取得 ───────────────────────────────────────────
+def find_stale_adjusted_codes() -> list[str]:
+    """
+    保存済みAdjCが、保存済みAdjFactorから期待される値(C × 後続イベントの係数積)と
+    合わない銘柄を返す。状態を持たないので、失敗しても次回再検出される。
+    """
+    paths = sorted(DATA_DIR.glob("*.json"), reverse=True)
+    factor: dict[str, float] = {}
+    stale: set[str] = set()
+    for path in paths:  # 新しい日付から
+        for code, rec in json.loads(path.read_text(encoding="utf-8")).items():
+            c, adj_c = rec.get("C"), rec.get("AdjC")
+            cum = factor.get(code, 1.0)
+            if c not in (None, "") and adj_c not in (None, ""):
+                expected = float(c) * cum
+                if abs(float(adj_c) - expected) > max(0.11, expected * 0.005):
+                    stale.add(code)
+            adjf = float(rec.get("AdjFactor") or 1.0)
+            if adjf != 1.0:
+                factor[code] = cum * adjf
+    return sorted(stale)
+
+
+def refresh_adjusted(api_key: str) -> None:
+    """調整値が古い銘柄だけ、蓄積期間全体を銘柄指定で取り直して上書きする。"""
+    codes = find_stale_adjusted_codes()
+    print(f"=== 分割調整の再取得: {len(codes)}銘柄 ===")
+    if not codes:
+        return
+    paths = sorted(DATA_DIR.glob("*.json"))
+    fresh: dict[str, dict[str, dict]] = {}
+    for code in codes:
+        try:
+            for q in get_daily_quotes(api_key, code, paths[0].stem, paths[-1].stem):
+                fresh.setdefault(q["Date"], {})[q["Code"]] = q
+        except Exception as e:
+            print(f"警告: {code} の再取得に失敗(次回再試行): {e}")
+        time.sleep(1.0)
+
+    for path in paths:
+        if path.stem not in fresh:
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data.update(fresh[path.stem])
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main_full_fetch() -> None:
     """
     直近営業日から遡って1年分(約250営業日)の全銘柄日足を
@@ -410,6 +468,8 @@ def main_full_fetch() -> None:
                 skipped_existing += 1
 
         time.sleep(random.uniform(0.5, 1.0))
+
+    refresh_adjusted(api_key)
 
     print(f"\n=== full_fetch 完了 ===")
     print(f"  保存済み営業日数  : {saved_days}")
